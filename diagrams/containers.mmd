@@ -1,0 +1,34 @@
+---
+title: "C4 · Контейнеры фототура Airbnb"
+---
+flowchart TB
+    host["«Человек»<br/>Хозяин жилья"]
+    listing["«Внешняя система»<br/>Каталог объявлений Airbnb"]
+    subgraph tour["Фототур Airbnb"]
+        editor["«Контейнер · React»<br/>Редактор фототура"]
+        api["«Контейнер · Kotlin, HTTP API»<br/>Сервис фототура"]
+        photos["«Контейнер · S3 API»<br/>Хранилище фотографий"]
+        state["«Контейнер · PostgreSQL»<br/>База фототура<br/>Назначения, прогнозы и ручные метки"]
+        ml["«Контейнер · Python, ONNX Runtime»<br/>Сервис классификации фото"]
+        registry["«Контейнер · MLflow Model Registry»<br/>Реестр моделей<br/>Версии и артефакты"]
+        training["«Контейнер · Python, PyTorch»<br/>Задание обучения"]
+    end
+    host -->|"Добавляет фото или меняет комнату"| editor
+    editor -->|"Передаёт фото или правку и получает состояние"| api
+    api -->|"Запрашивает ID и типы комнат"| listing
+    api -->|"Сохраняет оригинал по photo_id"| photos
+    api -->|"Записывает назначение, прогноз и правку"| state
+    api -->|"Передаёт photo_id и получает прогноз"| ml
+    ml -->|"Читает оригинал для извлечения признаков"| photos
+    ml -->|"Загружает версию и артефакт классификатора"| registry
+    training -->|"Читает ручные метки и прогнозы"| state
+    training -->|"Читает размеченные оригиналы"| photos
+    training -->|"Публикует проверенную версию"| registry
+
+    classDef person fill:#f0f0f0,stroke:#555555,color:#222222
+    classDef internal fill:#ffffff,stroke:#555555,color:#222222
+    classDef external fill:#f0f0f0,stroke:#555555,color:#222222
+    class host person
+    class listing external
+    class editor,api,photos,state,ml,registry,training internal
+    style tour fill:#fafafa,stroke:#555555,stroke-dasharray: 5 3,color:#222222

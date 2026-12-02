@@ -1,0 +1,18 @@
+---
+title: "C4 · Контекст системы добавления фото в фототур"
+---
+flowchart LR
+    host["«Человек»<br/>Хозяин жилья<br/>Добавляет фото и при необходимости меняет комнату"]
+    tour["«Система»<br/>Фототур Airbnb<br/>Распределяет фото по комнатам объявления"]
+    listing["«Внешняя система»<br/>Каталог объявлений Airbnb<br/>Предоставляет актуальный список комнат"]
+    host -->|"Загружает фото или выбирает комнату"| tour
+    tour -->|"Показывает фото в комнате или в дополнительных фото"| host
+    tour -->|"Запрашивает комнаты по ID объявления"| listing
+    listing -->|"Возвращает ID и типы существующих комнат"| tour
+
+    classDef person fill:#f0f0f0,stroke:#555555,color:#222222
+    classDef internal fill:#ffffff,stroke:#555555,color:#222222
+    classDef external fill:#f0f0f0,stroke:#555555,color:#222222
+    class host person
+    class tour internal
+    class listing external

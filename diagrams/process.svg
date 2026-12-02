@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1902 798" width="1902" height="798" role="img" aria-labelledby="title">
+<title id="title">Добавление одного фото в существующий фототур Airbnb</title>
+<defs>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#222222} .title{font-size:20px;font-weight:600} .label,.task-label,.lane-label{font-size:15px;text-anchor:middle} .lane-label{font-weight:600}
+    .pool{fill:#f0f0f0;stroke:#aaaaaa} .lane{fill:#fff;stroke:#aaaaaa} .band{fill:#f0f0f0;stroke:#aaaaaa}
+    .shape{fill:#fff;stroke:#555555;stroke-width:1.7} .ml-task{fill:#edf3fa;stroke:#555555;stroke-width:2} .finish{fill:#fff;stroke:#555555;stroke-width:3.5}
+    .icon{fill:none;stroke:#555555;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+    .flow{fill:none;stroke:#444444;stroke-width:1.7;}
+    .association{fill:none;stroke:#666666;stroke-width:1.6;stroke-dasharray:3 4;}
+  </style>
+</defs>
+<rect width="1902" height="798" fill="white"/>
+<text class="title" x="20" y="39">Добавление одного фото в существующий фототур Airbnb</text>
+<rect x="12.0" y="65.0" width="1878.0" height="715.0" rx="0" class="pool"/>
+<text class="lane-label" transform="translate(32.0 422.5) rotate(-90)">Фототур Airbnb</text>
+<rect x="42.0" y="65.0" width="1848.0" height="215.0" rx="0" class="lane"/>
+<rect x="42.0" y="65.0" width="35" height="215.0" rx="0" class="band"/>
+<text class="lane-label" style="font-size:15px" transform="translate(56.0 172.5) rotate(-90)">Хозяин жилья</text>
+<rect x="42.0" y="280.0" width="1848.0" height="330.0" rx="0" class="lane"/>
+<rect x="42.0" y="280.0" width="35" height="330.0" rx="0" class="band"/>
+<text class="lane-label" style="font-size:15px" transform="translate(56.0 445.0) rotate(-90)">Сервис фототура</text>
+<rect x="42.0" y="610.0" width="1848.0" height="170.0" rx="0" class="lane"/>
+<rect x="42.0" y="610.0" width="35" height="170.0" rx="0" class="band"/>
+<text class="lane-label" style="font-size:12px" transform="translate(56.0 695.0) rotate(-90)">Сервис</text>
+<text class="lane-label" style="font-size:12px" transform="translate(69.0 695.0) rotate(-90)">классификации фото</text>
+<polyline class="flow" points="134,181 180,181"/>
+<polygon points="170.0,185.0 180.0,181.0 170.0,177.0" fill="#444444"/>
+<polyline class="flow" points="256,212 256,337"/>
+<polygon points="252.0,327.0 256.0,337.0 260.0,327.0" fill="#444444"/>
+<polyline class="flow" points="256,403 256,667 390,667"/>
+<polygon points="380.0,671.0 390.0,667.0 380.0,663.0" fill="#444444"/>
+<polyline class="flow" points="566,667 644,667 644,491"/>
+<polygon points="648.0,501.0 644.0,491.0 640.0,501.0" fill="#444444"/>
+<polyline class="flow" points="554,714 554,738 980,738 980,558 952,558"/>
+<polygon points="962.0,554.0 952.0,558.0 962.0,562.0" fill="#444444"/>
+<polyline class="flow" points="644,443 644,392 775,392"/>
+<polygon points="765.0,396.0 775.0,392.0 765.0,388.0" fill="#444444"/>
+<text x="722.0" y="380.0" class="label">Да</text>
+<polyline class="flow" points="668,467 714,467 714,537 775,537"/>
+<polygon points="765.0,541.0 775.0,537.0 765.0,533.0" fill="#444444"/>
+<text x="746.5" y="525.0" class="label">Нет</text>
+<polyline class="flow" points="952,392 1033,392 1033,443"/>
+<polygon points="1029.0,433.0 1033.0,443.0 1037.0,433.0" fill="#444444"/>
+<polyline class="flow" points="952,537 1033,537 1033,491"/>
+<polygon points="1037.0,501.0 1033.0,491.0 1029.0,501.0" fill="#444444"/>
+<polyline class="flow" points="1057,467 1090,467 1090,280 1033,280 1033,180"/>
+<polygon points="1037.0,190.0 1033.0,180.0 1029.0,190.0" fill="#444444"/>
+<polyline class="flow" points="1114,148 1156,148"/>
+<polygon points="1146.0,152.0 1156.0,148.0 1146.0,144.0" fill="#444444"/>
+<polyline class="flow" points="1204,148 1260,148"/>
+<polygon points="1250.0,152.0 1260.0,148.0 1250.0,144.0" fill="#444444"/>
+<text x="1234.0" y="138.0" class="label">Да</text>
+<polyline class="flow" points="1180,172 1180,464 1495,464"/>
+<polygon points="1485.0,468.0 1495.0,464.0 1485.0,460.0" fill="#444444"/>
+<text x="1212.0" y="445.0" class="label">Нет</text>
+<polyline class="flow" points="1335,180 1335,337"/>
+<polygon points="1331.0,327.0 1335.0,337.0 1339.0,327.0" fill="#444444"/>
+<polyline class="flow" points="1425,370 1519,370 1519,440"/>
+<polygon points="1515.0,430.0 1519.0,440.0 1523.0,430.0" fill="#444444"/>
+<polyline class="flow" points="1543,464 1582,464"/>
+<polygon points="1572.0,468.0 1582.0,464.0 1572.0,460.0" fill="#444444"/>
+<polyline class="flow" points="1762,464 1810,464"/>
+<polygon points="1800.0,468.0 1810.0,464.0 1800.0,460.0" fill="#444444"/>
+<polyline class="association" points="1670,499 1670,533"/>
+<polyline points="1666.0,523.0 1670.0,533.0 1674.0,523.0" fill="none" stroke="#666666" stroke-width="1.5"/>
+<circle class="shape" cx="117.0" cy="181.0" r="17.0"/>
+<text x="119.0" y="217.0" class="label">Начато</text><text x="119.0" y="234.0" class="label">добавление</text><text x="119.0" y="251.0" class="label">фото</text>
+<rect x="180.0" y="150.0" width="152.0" height="62.0" rx="5" class="shape"/>
+<text x="256.0" y="177.5" class="task-label">Добавить одно</text><text x="256.0" y="194.5" class="task-label">фото</text>
+<rect x="180.0" y="337.0" width="152.0" height="66.0" rx="5" class="shape"/>
+<text x="256.0" y="358.0" class="task-label">Сохранить фото</text><text x="256.0" y="375.0" class="task-label">и получить</text><text x="256.0" y="392.0" class="task-label">комнаты</text>
+<rect x="390.0" y="635.0" width="176.0" height="64.0" rx="5" class="ml-task"/>
+<text x="478.0" y="663.5" class="task-label">Определить тип</text><text x="478.0" y="680.5" class="task-label">комнаты</text>
+<circle class="shape" cx="554.0" cy="699.0" r="15.0"/>
+<circle class="shape" cx="554.0" cy="699.0" r="12.0"/>
+<path class="icon" transform="translate(546.0 693.0)" d="M0 11L6 0l3 7 7 -6 -6 11 -3 -7Z"/>
+<text x="466.5" y="725.5" class="label">Ошибка или</text><text x="466.5" y="742.5" class="label">тайм-аут</text>
+<path class="shape" d="M644.0 443.0L668.0 467.0L644.0 491.0L620.0 467.0Z"/>
+<path class="icon" style="stroke-width:3" d="M637.0 460.0l14 14m0 -14l-14 14"/>
+<text x="532.5" y="446.5" class="label">Оценка ≥ 0,80 и</text><text x="532.5" y="463.5" class="label">найдена одна</text><text x="532.5" y="480.5" class="label">комната?</text>
+<rect x="775.0" y="360.0" width="177.0" height="64.0" rx="5" class="shape"/>
+<text x="863.5" y="388.5" class="task-label">Поместить фото в</text><text x="863.5" y="405.5" class="task-label">найденную комнату</text>
+<rect x="775.0" y="505.0" width="177.0" height="64.0" rx="5" class="shape"/>
+<text x="863.5" y="533.5" class="task-label">Поместить фото в</text><text x="863.5" y="550.5" class="task-label">«Дополнительные»</text>
+<path class="shape" d="M1033.0 443.0L1057.0 467.0L1033.0 491.0L1009.0 467.0Z"/>
+<path class="icon" style="stroke-width:3" d="M1026.0 460.0l14 14m0 -14l-14 14"/>
+<rect x="952.0" y="116.0" width="162.0" height="64.0" rx="5" class="shape"/>
+<text x="1033.0" y="144.5" class="task-label">Проверить</text><text x="1033.0" y="161.5" class="task-label">размещение фото</text>
+<path class="shape" d="M1180.0 124.0L1204.0 148.0L1180.0 172.0L1156.0 148.0Z"/>
+<path class="icon" style="stroke-width:3" d="M1173.0 141.0l14 14m0 -14l-14 14"/>
+<text x="1180.0" y="89.0" class="label">Назначить комнату</text><text x="1180.0" y="106.0" class="label">вручную?</text>
+<rect x="1260.0" y="116.0" width="150.0" height="64.0" rx="5" class="shape"/>
+<text x="1335.0" y="144.5" class="task-label">Выбрать</text><text x="1335.0" y="161.5" class="task-label">комнату</text>
+<rect x="1245.0" y="337.0" width="180.0" height="66.0" rx="5" class="shape"/>
+<text x="1335.0" y="358.0" class="task-label">Сохранить</text><text x="1335.0" y="375.0" class="task-label">назначение и</text><text x="1335.0" y="392.0" class="task-label">ручную метку</text>
+<path class="shape" d="M1519.0 440.0L1543.0 464.0L1519.0 488.0L1495.0 464.0Z"/>
+<path class="icon" style="stroke-width:3" d="M1512.0 457.0l14 14m0 -14l-14 14"/>
+<rect x="1582.0" y="429.0" width="180.0" height="70.0" rx="5" class="shape"/>
+<text x="1672.0" y="452.0" class="task-label">Записать исход и</text><text x="1672.0" y="469.0" class="task-label">показать</text><text x="1672.0" y="486.0" class="task-label">размещение фото</text>
+<circle class="finish" cx="1827.0" cy="464.0" r="17.0"/>
+<text x="1824.5" y="499.0" class="label">Фото</text><text x="1824.5" y="516.0" class="label">сохранено в</text><text x="1824.5" y="533.0" class="label">фототуре</text>
+<path class="shape" d="M1652.0 533.0h25l11 11v40h-36Z m25 0v11h11"/>
+<text x="1769.5" y="560.5" class="label">Запись для оценки</text><text x="1769.5" y="577.5" class="label">и обучения</text>
+</svg>

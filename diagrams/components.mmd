@@ -1,0 +1,29 @@
+---
+title: "C4 · Компоненты сервиса классификации фото"
+---
+flowchart TB
+    subgraph ml["Сервис классификации фото"]
+        handler["«Компонент · Python»<br/>Обработчик запроса"]
+        version["«Компонент · MLflow Client»<br/>Загрузчик версии<br/>Читает реестр моделей"]
+        prep["«Компонент · Pillow, NumPy»<br/>Подготовка изображения<br/>Читает оригинал из хранилища"]
+        predict["«Компонент · ONNX Runtime»<br/>Модуль инференса"]
+        result["«Компонент · Python»<br/>Сборщик ответа"]
+
+        handler -->|"Передаёт photo_id"| prep
+        handler -->|"Запрашивает версию по алиасу champion"| version
+        version -->|"Передаёт версию и артефакт"| predict
+        version -->|"Передаёт параметры предобработки версии"| prep
+        prep -->|"Передаёт тензор RGB заданного размера"| predict
+        predict -->|"Передаёт оценки классов и версию"| result
+    end
+    req["Вход<br/>photo_id от задачи «Определить тип комнаты»"]
+    res["Выход в задачу «Определить тип комнаты»<br/>Тип комнаты, оценка и версия либо ошибка"]
+    req --> handler
+    result -->|"Возвращает тип с наибольшей оценкой"| res
+    handler -.->|"Возвращает ошибку"| res
+
+    classDef component fill:#ffffff,stroke:#555555,color:#222222
+    classDef interface fill:#f0f0f0,stroke:#555555,color:#222222
+    class handler,prep,version,predict,result component
+    class req,res interface
+    style ml fill:#fafafa,stroke:#555555,stroke-dasharray: 5 3,color:#222222

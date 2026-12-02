@@ -1,0 +1,314 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_PhotoTour" targetNamespace="https://example.org/airbnb-photo-tour">
+  <bpmn:process id="PhotoTourProcess" name="Добавление одного фото в существующий фототур Airbnb" isExecutable="false">
+    <bpmn:laneSet id="PhotoTourLanes">
+      <bpmn:lane id="Host" name="Хозяин жилья">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Upload</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Edit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Choose</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Tour" name="Сервис фототура">
+        <bpmn:flowNodeRef>Save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Eligible</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Auto</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Extra</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MergePlacement</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Label</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MergeReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Outcome</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="ML" name="Сервис классификации фото">
+        <bpmn:flowNodeRef>Predict</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Failure</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Начато добавление фото">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Upload" name="Добавить одно фото">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Save" name="Сохранить фото и получить комнаты">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Predict" name="Определить тип комнаты">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:boundaryEvent id="Failure" name="Ошибка или тайм-аут" attachedToRef="Predict" cancelActivity="true">
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ClassificationErrorDefinition" errorRef="ClassificationError" />
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="Eligible" name="Оценка ≥ 0,80 и найдена одна комната?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Auto" name="Поместить фото в найденную комнату">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Extra" name="Поместить фото в «Дополнительные»">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="MergePlacement" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Review" name="Проверить размещение фото">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Edit" name="Назначить комнату вручную?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Choose" name="Выбрать комнату">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Label" name="Сохранить назначение и ручную метку">
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="MergeReview" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:incoming>Flow_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_16</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Outcome" name="Записать исход и показать размещение фото">
+      <bpmn:incoming>Flow_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_17</bpmn:outgoing>
+      <bpmn:ioSpecification id="OutcomeIO">
+        <bpmn:dataOutput id="OutcomeOutput" name="Исход обработки фото" />
+        <bpmn:inputSet id="OutcomeInputSet" />
+        <bpmn:outputSet id="OutcomeOutputSet">
+          <bpmn:dataOutputRefs>OutcomeOutput</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataOutputAssociation id="FeedbackAssociation">
+        <bpmn:sourceRef>OutcomeOutput</bpmn:sourceRef>
+        <bpmn:targetRef>FeedbackRef</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="End" name="Фото сохранено в фототуре">
+      <bpmn:incoming>Flow_17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Upload" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Upload" targetRef="Save" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Save" targetRef="Predict" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Predict" targetRef="Eligible" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Failure" targetRef="Extra" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Eligible" targetRef="Auto" name="Да" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Eligible" targetRef="Extra" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Auto" targetRef="MergePlacement" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Extra" targetRef="MergePlacement" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="MergePlacement" targetRef="Review" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Review" targetRef="Edit" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Edit" targetRef="Choose" name="Да" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Edit" targetRef="MergeReview" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Choose" targetRef="Label" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Label" targetRef="MergeReview" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="MergeReview" targetRef="Outcome" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Outcome" targetRef="End" />
+    <bpmn:dataObject id="Feedback" name="Запись для оценки и обучения" />
+    <bpmn:dataObjectReference id="FeedbackRef" dataObjectRef="Feedback" name="Запись для оценки и обучения" />
+  </bpmn:process>
+  <bpmn:collaboration id="PhotoTourCollab">
+    <bpmn:participant id="AirbnbPool" name="Добавление одного фото в существующий фототур Airbnb" processRef="PhotoTourProcess" />
+  </bpmn:collaboration>
+  <bpmn:error id="ClassificationError" name="Ошибка или тайм-аут классификации" errorCode="CLASSIFICATION_FAILED" />
+  <bpmndi:BPMNDiagram id="PhotoTourDiagram" name="Добавление одного фото в существующий фототур Airbnb">
+    <bpmndi:BPMNPlane id="PhotoTourPlane" bpmnElement="PhotoTourCollab">
+      <bpmndi:BPMNShape id="AirbnbPool_di" bpmnElement="AirbnbPool" isHorizontal="true">
+        <dc:Bounds x="12" y="65" width="1878" height="715" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Host_di" bpmnElement="Host" isHorizontal="true">
+        <dc:Bounds x="42" y="65" width="1848" height="215" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tour_di" bpmnElement="Tour" isHorizontal="true">
+        <dc:Bounds x="42" y="280" width="1848" height="330" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ML_di" bpmnElement="ML" isHorizontal="true">
+        <dc:Bounds x="42" y="610" width="1848" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="100" y="164" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="77" y="204" width="84" height="50" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Upload_di" bpmnElement="Upload">
+        <dc:Bounds x="180" y="150" width="152" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Save_di" bpmnElement="Save">
+        <dc:Bounds x="180" y="337" width="152" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Predict_di" bpmnElement="Predict">
+        <dc:Bounds x="390" y="635" width="176" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Failure_di" bpmnElement="Failure">
+        <dc:Bounds x="539" y="684" width="30" height="30" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="408" y="706" width="117" height="46" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Eligible_di" bpmnElement="Eligible" isMarkerVisible="true">
+        <dc:Bounds x="620" y="443" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="455" y="435" width="155" height="47" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Auto_di" bpmnElement="Auto">
+        <dc:Bounds x="775" y="360" width="177" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Extra_di" bpmnElement="Extra">
+        <dc:Bounds x="775" y="505" width="177" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MergePlacement_di" bpmnElement="MergePlacement" isMarkerVisible="true">
+        <dc:Bounds x="1009" y="443" width="48" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Review_di" bpmnElement="Review">
+        <dc:Bounds x="952" y="116" width="162" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Edit_di" bpmnElement="Edit" isMarkerVisible="true">
+        <dc:Bounds x="1156" y="124" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1100" y="69" width="160" height="47" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Choose_di" bpmnElement="Choose">
+        <dc:Bounds x="1260" y="116" width="150" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Label_di" bpmnElement="Label">
+        <dc:Bounds x="1245" y="337" width="180" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MergeReview_di" bpmnElement="MergeReview" isMarkerVisible="true">
+        <dc:Bounds x="1495" y="440" width="48" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Outcome_di" bpmnElement="Outcome">
+        <dc:Bounds x="1582" y="429" width="180" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="1810" y="447" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1772" y="489" width="105" height="44" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FeedbackRef_di" bpmnElement="FeedbackRef">
+        <dc:Bounds x="1652" y="533" width="36" height="51" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1697" y="541" width="145" height="46" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="134" y="181" />
+        <di:waypoint x="180" y="181" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="256" y="212" />
+        <di:waypoint x="256" y="337" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="256" y="403" />
+        <di:waypoint x="256" y="667" />
+        <di:waypoint x="390" y="667" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="566" y="667" />
+        <di:waypoint x="644" y="667" />
+        <di:waypoint x="644" y="491" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="554" y="714" />
+        <di:waypoint x="554" y="738" />
+        <di:waypoint x="980" y="738" />
+        <di:waypoint x="980" y="558" />
+        <di:waypoint x="952" y="558" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="644" y="443" />
+        <di:waypoint x="644" y="392" />
+        <di:waypoint x="775" y="392" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="704" y="366" width="36" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="668" y="467" />
+        <di:waypoint x="714" y="467" />
+        <di:waypoint x="714" y="537" />
+        <di:waypoint x="775" y="537" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="727" y="511" width="39" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="952" y="392" />
+        <di:waypoint x="1033" y="392" />
+        <di:waypoint x="1033" y="443" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="952" y="537" />
+        <di:waypoint x="1033" y="537" />
+        <di:waypoint x="1033" y="491" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1057" y="467" />
+        <di:waypoint x="1090" y="467" />
+        <di:waypoint x="1090" y="280" />
+        <di:waypoint x="1033" y="280" />
+        <di:waypoint x="1033" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1114" y="148" />
+        <di:waypoint x="1156" y="148" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1204" y="148" />
+        <di:waypoint x="1260" y="148" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1217" y="124" width="34" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1180" y="172" />
+        <di:waypoint x="1180" y="464" />
+        <di:waypoint x="1495" y="464" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1192" y="431" width="40" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="1335" y="180" />
+        <di:waypoint x="1335" y="337" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15">
+        <di:waypoint x="1425" y="370" />
+        <di:waypoint x="1519" y="370" />
+        <di:waypoint x="1519" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16">
+        <di:waypoint x="1543" y="464" />
+        <di:waypoint x="1582" y="464" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17">
+        <di:waypoint x="1762" y="464" />
+        <di:waypoint x="1810" y="464" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FeedbackAssociation_di" bpmnElement="FeedbackAssociation">
+        <di:waypoint x="1670" y="499" />
+        <di:waypoint x="1670" y="533" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
